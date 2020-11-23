@@ -2,7 +2,6 @@ libcfile is a library for cross-platform C file functions.
 
 Project information:
 
-
 * Status: alpha
 * Licence: LGPLv3+
 
