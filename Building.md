@@ -359,19 +359,22 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 # Using Debian package tools (DEB)
 
 To build libcfile using the Debian package tools make sure you have the following packages installed:
+
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev 
+sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot pkg-config 
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
 
 To build the Debian packages change into the source directory and run:
+
 ```
 cp -rf dpkg debian
 dpkg-buildpackage -rfakeroot
 ```
 
 This will create the following files in the parent directory:
+
 ```
 libcfile_<version>-1_<arch>.deb
 libcfile-dev_<version>-1_<arch>.deb
@@ -389,6 +392,7 @@ dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream ta
 ```
 
 This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+
 ```
 ../libcfile-<version>.orig.tar.gz
 ```
